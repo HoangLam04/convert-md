@@ -63,6 +63,10 @@ def show_results(results: list[core.Result]) -> None:
             if not r.ok:
                 st.error(r.error)
                 continue
+            st.download_button(
+                f"Tải {r.out_name}", r.markdown, r.out_name,
+                mime="text/markdown", key=f"dl_{i}", on_click="ignore",
+            )
             st.caption(f"Phương pháp: {r.method}. {len(r.markdown):,} ký tự.")
             if r.note:
                 st.warning(r.note)
@@ -72,10 +76,6 @@ def show_results(results: list[core.Result]) -> None:
             preview, raw = st.tabs(["Xem trước", "Markdown"])
             preview.markdown(shown)
             raw.code(shown, language="markdown")
-            st.download_button(
-                f"Tải {r.out_name}", r.markdown, r.out_name,
-                mime="text/markdown", key=f"dl_{i}", on_click="ignore",
-            )
 
 
 # ---------- Giao diện ----------
