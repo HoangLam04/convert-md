@@ -1,0 +1,5 @@
+streamlit>=1.46
+markitdown[pdf,docx,pptx,xlsx,xls,outlook]>=0.1.2
+pytesseract>=0.3.10
+pypdfium2>=4.30
+Pillow>=10
